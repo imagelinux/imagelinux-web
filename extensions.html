@@ -1,0 +1,134 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>The ImageLinux Project - Extensions Repository</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+<table class="main-frame" cellpadding="0" cellspacing="0">
+    <tr>
+        <td colspan="2" class="header-banner">
+            <table width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                    <td width="68" valign="middle">
+                        <img src="https://a.fsdn.com/allura/p/imagelinux/icon?d7254d432d19e1768d7363b4ce94d0b7529ce936a8be960f740913acb2354812?&w=90" alt="ImageLinux Logo" width="56" height="56" style="border: 1px solid #f5c542;">
+                    </td>
+                    <td valign="middle">
+                        <div class="site-title">Image<span>Linux</span></div>
+                        <div class="site-tagline">"A Linux distro that is atomic... or not?"</div>
+                    </td>
+                    <td align="right" valign="bottom" style="font-size: 10px; color: #cccccc;">
+                        Mirror: <b>SourceForge Files</b><br>
+                        Format: <b>SquashFS (zstd compression)</b>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+    <tr>
+        <td colspan="2" class="top-navbar">
+            <a href="index.html">Home</a> |
+            <a href="https://sourceforge.net/p/imagelinux/wiki/Home/">Wiki</a> |
+            <a href="https://sourceforge.net/p/imagelinux/discussion/">Forum</a> |
+            <a href="https://sourceforge.net/projects/imagelinux/files/iso/">Downloads</a> |
+            <a href="extensions.html">Extensions</a> |
+            <a href="https://github.com/imagelinux">GitHub</a>
+        </td>
+    </tr>
+    <tr>
+        <td class="sidebar">
+            <div class="nav-box">
+                <div class="nav-box-title">Navigation</div>
+                <ul>
+                    <li><a href="index.html">Main News</a></li>
+                    <li><a href="extensions.html">Extension Repo</a></li>
+                    <li><a href="https://github.com/imagelinux/image-root/releases">Root Tarballs</a></li>
+                </ul>
+            </div>
+            <div class="nav-box">
+                <div class="nav-box-title">Quick Usage</div>
+                <div style="padding: 6px; font-size: 10px;">
+                    Install &amp; mount:<br>
+                    <code>image fetch &lt;ext&gt; --apply</code><br><br>
+                    Remove:<br>
+                    <code>image unapply &lt;ext&gt;</code>
+                </div>
+            </div>
+        </td>
+        <td class="content">
+            <div class="news-box">
+                <div class="news-header">
+                    Official ImageLinux Extensions (.img)
+                    <span class="news-date">usrmerge / x86_64</span>
+                </div>
+                <div class="news-body">
+                    <p>Official SquashFS extensions are built reproducibly and hosted on SourceForge. Install any extension directly from your terminal using <code>image fetch</code>:</p>
+                    <table class="pkg-table">
+                        <tr>
+                            <th>Extension</th>
+                            <th>Category</th>
+                            <th>Description</th>
+                            <th>Direct File</th>
+                        </tr>
+                        <tr>
+                            <td><b>mate.img</b></td>
+                            <td>Desktop</td>
+                            <td>Default classic MATE Desktop Environment + Xorg + LightDM + dhcpcd-gtk.</td>
+                            <td><a href="https://sourceforge.net/projects/imagelinux/files/extensions/mate.img/download">Download</a></td>
+                        </tr>
+                        <tr>
+                            <td><b>xfce.img</b></td>
+                            <td>Desktop</td>
+                            <td>Lightweight XFCE4 Desktop Environment + Xorg + LightDM + dhcpcd-gtk.</td>
+                            <td><a href="https://sourceforge.net/projects/imagelinux/files/extensions/xfce.img/download">Download</a></td>
+                        </tr>
+                        <tr>
+                            <td><b>i3.img</b></td>
+                            <td>WM</td>
+                            <td>Minimalist i3 tiling window manager + i3status + dmenu + LightDM.</td>
+                            <td><a href="https://sourceforge.net/projects/imagelinux/files/extensions/i3.img/download">Download</a></td>
+                        </tr>
+                        <tr>
+                            <td><b>glibc.img</b></td>
+                            <td>Runtime</td>
+                            <td>GNU C Library (glibc + gcc-libs) compatibility layer for standard Linux binaries.</td>
+                            <td><a href="https://sourceforge.net/projects/imagelinux/files/extensions/glibc.img/download">Download</a></td>
+                        </tr>
+                        <tr>
+                            <td><b>musl.img</b></td>
+                            <td>Devel</td>
+                            <td>Full musl C development headers, gcompat, and build-base toolchain.</td>
+                            <td><a href="https://sourceforge.net/projects/imagelinux/files/extensions/musl.img/download">Download</a></td>
+                        </tr>
+                        <tr>
+                            <td><b>polkit.img</b></td>
+                            <td>Authentication</td>
+                            <td>Polkit authenticator for all of the 3 desktops.</td>
+                            <td><a href="https://sourceforge.net/projects/imagelinux/files/extensions/polkit.img/download">Download</a></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="news-box">
+                <div class="news-header">
+                    Community Extensions &amp; Third-Party Mirrors
+                </div>
+                <div class="news-body">
+                    <p>Want to share your own custom <code>.img</code> extension (such as custom kernels, gaming layers, or toolchains)?</p>
+                    <p>Post your recipe in the <a href="https://sourceforge.net/p/imagelinux/discussion/">Forums</a> and we will try to check it out! Users can install any external image directly via URL:</p>
+                    <pre class="terminal">doas image fetch https://example.com --apply</pre>
+                </div>
+            </div>
+        </td>
+    </tr>
+    <tr>
+        <td colspan="2" class="footer">
+            Hosted on <a href="https://sourceforge.net">SourceForge.net</a> |
+            Source code on <a href="https://github.com/imagelinux">GitHub</a> |
+            Best viewed in any browser at 800x600 or higher.
+        </td>
+    </tr>
+</table>
+</body>
+</html>

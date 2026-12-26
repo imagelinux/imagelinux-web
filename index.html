@@ -1,0 +1,122 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>The ImageLinux Project - Home</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+<table class="main-frame" cellpadding="0" cellspacing="0">
+    <tr>
+        <td colspan="2" class="header-banner">
+            <table width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                    <td width="68" valign="middle">
+                        <img src="https://a.fsdn.com/allura/p/imagelinux/icon?d7254d432d19e1768d7363b4ce94d0b7529ce936a8be960f740913acb2354812?&w=90" alt="ImageLinux Logo" width="56" height="56" style="border: 1px solid #f5c542;">
+                    </td>
+                    <td valign="middle">
+                        <div class="site-title">Image<span>Linux</span></div>
+                        <div class="site-tagline">"A Linux distro that is atomic... or not?"</div>
+                    </td>
+                    <td align="right" valign="bottom" style="font-size: 10px; color: #cccccc;">
+                        Current version: <b>v3.25.1</b><br>
+                        Arch: <b>x86_64</b>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+    <tr>
+        <td colspan="2" class="top-navbar">
+            <a href="index.html">Home</a> |
+            <a href="https://sourceforge.net/p/imagelinux/wiki/Home/">Wiki</a> |
+            <a href="https://sourceforge.net/p/imagelinux/discussion/">Forum</a> |
+            <a href="https://sourceforge.net/projects/imagelinux/files/iso/">Downloads</a> |
+            <a href="extensions.html">Extensions</a> |
+            <a href="https://github.com/imagelinux">GitHub</a>
+        </td>
+    </tr>
+    <tr>
+        <td class="sidebar">
+            <div class="nav-box">
+                <div class="nav-box-title">Navigation</div>
+                <ul>
+                    <li><a href="index.html">Main News</a></li>
+                    <li><a href="extensions.html">Extension Repo</a></li>
+                    <li><a href="https://github.com/imagelinux/image-root/releases">Root Tarballs</a></li>
+                </ul>
+            </div>
+            <div class="nav-box">
+                <div class="nav-box-title">Core Tools</div>
+                <ul>
+                    <li><a href="https://github.com/imagelinux/image-cli">image-cli</a></li>
+                    <li><a href="https://github.com/imagelinux/image-root">image-root</a></li>
+                    <li><a href="https://github.com/aunixlarper/squashpkg">squashpkg (sqpkg)</a></li>
+                </ul>
+            </div>
+            <div class="nav-box">
+                <div class="nav-box-title">Quick Status</div>
+                <div style="padding: 6px; font-size: 10px;">
+                    <b>Init:</b> OpenRC<br>
+                    <b>Default Libc:</b> musl<br>
+                    <b>Optional Libc:</b> glibc.img<br>
+                    <b>Live DE:</b> MATE<br>
+                    <b>License:</b> MIT / GPLv2
+                </div>
+            </div>
+        </td>
+        <td class="content">
+            <div class="news-box">
+                <div class="news-header">
+                    Welcome to the ImageLinux Project!
+                    <span class="news-date">2026-12-24</span>
+                </div>
+                <div class="news-body">
+                    <p><b>ImageLinux</b> is a lightweight, KISS-inspired Linux distribution built on top of Alpine Linux with OpenRC init engineered as a fast <strong>RAM Workspace</strong> with optional single-file persistence.</p>
+                    <p>Instead of complex disk partitioning or heavy traditional installers, ImageLinux boots directly into RAM (<code>tmpfs</code>) with the MATE desktop ready out of the box and gives you two simple tools written in Rust:</p>
+                    <ul>
+                        <li><b><code>image</code></b>: Atomic root updates via a dedicated 5 GB <code>/mnt/flasher</code> partition and live SquashFS system extensions (<code>.img</code>) mounted over <code>OverlayFS</code>.</li>
+                        <li><b><code>sqpkg</code></b>: Daemonless, rootless user-space application bundles (<code>.sqpkg</code> and <code>.snap</code>).</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="news-box">
+                <div class="news-header">
+                    RAM Workspace &amp; Persistence (image save)
+                    <span class="news-date">2026-12-25</span>
+                </div>
+                <div class="news-body">
+                    <p>ImageLinux runs entirely in RAM by default. Whenever you want to keep your changes, files, and extensions across reboots, save your workspace to a single <code>ext4</code> image file on any partition:</p>
+                    <pre class="terminal"># Create and sync /imagelinux-save.img (4 GB) on an ext4 partition:
+doas image save /dev/sda1 4G
+
+# On next boot, ImageLinux automatically detects /imagelinux-save.img and mounts it as /sysroot.
+# Sync active changes at any time:
+doas image save
+</pre>
+                </div>
+
+<div class="news-header">
+                    Modular Desktops &amp; Switchable Libc Runtimes
+                    <span class="news-date">2026-12-24</span>
+                </div>
+                <div class="news-body">
+                    <p>The base rootfs ships clean and minimal. Desktop environments and C runtimes are distributed as standalone SquashFS images hosted on SourceForge:</p>
+                    <pre class="terminal"># Fetch and mount the MATE desktop environment live:
+doas image fetch mate --apply
+</pre>
+                    <p>Browse all official and community extensions on the <a href="extensions.html">Extensions Directory</a>.</p>
+                </div>
+            </div>
+        </td>
+    </tr>
+    <tr>
+        <td colspan="2" class="footer">
+            Hosted on <a href="https://sourceforge.net">SourceForge.net</a> |
+            All source code on <a href="https://github.com/imagelinux">GitHub</a> |
+            Best viewed in any browser at 800x600 or higher.
+        </td>
+    </tr>
+</table>
+</body>
+</html>
